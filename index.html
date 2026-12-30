@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TRILLADO · Carta</title>
+<meta name="description" content="Carta de TRILLADO, café de especialidad y bollería artesanal: desayunos, tostadas, bocadillos, cafés, bebidas frías, talleres y encargos.">
+<meta name="theme-color" content="#6E1B2A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="TRILLADO">
+<meta property="og:title" content="TRILLADO · Carta">
+<meta property="og:description" content="Carta de TRILLADO, café de especialidad y bollería artesanal: desayunos, tostadas, bocadillos, cafés, bebidas frías, talleres y encargos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -121,8 +128,6 @@
   .item:last-child{border-bottom:none}
   .item.texto-solo{grid-template-columns:1fr auto}
 
-  .precio.pendiente{color:var(--muted);font-weight:600;letter-spacing:.14em}
-
   .sub{
     font-family:'Inter',sans-serif;
     font-size:.56rem;
@@ -195,6 +200,17 @@
     object-position:50% 62%;
     display:block;
   }
+  /* Carteles de tostadas: encuadre ampliado sobre el plato, sin los rótulos */
+  .thumb.cartel img{
+    object-position:50% 44%;
+    transform:scale(2);
+    transform-origin:50% 44%;
+  }
+  .thumb.bocadillo img{object-position:50% 50%;transform:scale(2.4);transform-origin:38.5% 61.6%}
+  .thumb.cookies img{object-position:50% 50%;transform:scale(1.75);transform-origin:48% 73%}
+  /* Cartel completo en las secciones que no tienen lista de productos */
+  .thumb.grande{width:min(260px,100%);height:auto;margin:0 auto 14px}
+  .thumb.grande img{height:auto}
 
   .texto{min-width:0}
   .nombre{
@@ -287,6 +303,36 @@
     color:var(--vino2);
   }
 
+  .enlace-tent{
+    display:inline-block;
+    margin-top:8px;
+    padding:4px 6px;
+    font-size:.6rem;
+    letter-spacing:.04em;
+    text-transform:none;
+    color:var(--muted);
+    text-underline-offset:3px;
+  }
+  .enlace-tent:hover{color:var(--vino)}
+  .enlace-tent:focus-visible{outline:2px solid var(--vino);outline-offset:2px}
+
+  /* ---------- leyenda de alérgenos y notas ---------- */
+  .leyenda{padding:8px 0 2px;text-align:center;cursor:default}
+  .leyenda-titulo{
+    font-size:.54rem;
+    font-weight:500;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .leyenda .alergenos{justify-content:center}
+  .nota-seccion{
+    text-align:center;
+    font-size:.72rem;
+    color:var(--muted);
+    margin:4px 0 6px;
+  }
+
   /* ---------- visor del cartel ---------- */
   .visor{
     position:fixed;
@@ -330,6 +376,16 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
+  }
+  @media print{
+    @page{margin:10mm 12mm}
+    body{padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .marco{max-width:none;border:0;outline:0;border-radius:0;padding:0;background:none}
+    nav,.leyenda,.thumb,#fin-carta,.visor,.enlace-tent{display:none !important}
+    .item{grid-template-columns:1fr auto;padding:6px 0;break-inside:avoid}
+    footer{break-inside:avoid;break-before:avoid}
+    .expositor{break-inside:avoid}
+    h2,.filete,.sub{break-after:avoid}
   }
 </style>
 </head>
@@ -383,16 +439,371 @@
   </header>
 
   <nav aria-label="Secciones de la carta">
-    <button class="tab activo" data-target="cafes">Cafés</button>
+    <button class="tab activo" data-target="desayunos" aria-current="true">Desayunos</button>
+    <button class="tab" data-target="tostadas">Tostadas</button>
+    <button class="tab" data-target="tostadas-especiales">Tostadas especiales</button>
+    <button class="tab" data-target="bocadillos">Bocadillos</button>
+    <button class="tab" data-target="bolleria">Bollería y otros</button>
+    <button class="tab" data-target="cafes">Cafés</button>
     <button class="tab" data-target="especiales">Especiales</button>
     <button class="tab" data-target="frios">Fríos</button>
     <button class="tab" data-target="bote">Bebidas de bote</button>
     <button class="tab" data-target="infusiones">Infusiones</button>
-    <button class="tab" data-target="desayunos">Desayunos</button>
-    <button class="tab" data-target="tostadas">Tostadas</button>
-    <button class="tab" data-target="tostadas-especiales">Tostadas especiales</button>
-    <button class="tab" data-target="bocadillos">Bocadillos</button>
+    <button class="tab" data-target="talleres">Talleres</button>
+    <button class="tab" data-target="encargos">Encargos</button>
   </nav>
+
+  <div class="leyenda">
+    <span class="leyenda-titulo">Alérgenos</span>
+    <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-huevo"></use></svg>Huevo</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-frutos"></use></svg>Frutos de cáscara</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-cacahuete"></use></svg>Cacahuete</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-sulfitos"></use></svg>Sulfitos</span></span>
+  </div>
+
+  <!-- ============ DESAYUNOS ============ -->
+  <section id="desayunos">
+    <h2>Desayunos</h2>
+    <div class="filete">❦</div>
+
+    <h3 class="sub">Combos de desayuno</h3>
+
+    <div class="item">
+      <button class="thumb" data-full="https://cdn.abacus.ai/images/460d60a4-fc33-4950-96ea-ee0ccd81fd39.png" data-alt="Cartel detallado de combos de desayuno con tostadas y bebida">
+        <img src="https://cdn.abacus.ai/images/460d60a4-fc33-4950-96ea-ee0ccd81fd39.png" alt="Cartel de combos de tostada de aceite o mantequilla, tostada con mermelada y tostada especial, con café o zumo" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Tostada de aceite o mantequilla</span>
+        <span class="desc">Con café o con zumo</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio doble"><span>2,50€<small>café</small></span><span>3,50€<small>zumo</small></span></div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada de mantequilla y mermelada</span>
+        <span class="desc">Con café o con zumo</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio doble"><span>3,00€<small>café</small></span><span>4,00€<small>zumo</small></span></div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada especial</span>
+        <span class="desc">Elige hasta 3 ingredientes</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg-nota">según ingredientes</span></span>
+      </div>
+      <div class="precio doble"><span>4,00€<small>café</small></span><span>5,00€<small>zumo</small></span></div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada de tomate con café</span>
+        <span class="desc">Combo de desayuno</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">3,00€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb" data-full="https://cdn.abacus.ai/images/fb1d24d9-707f-4a2e-994a-4fee2465101d.png" data-alt="Cartel de desayuno con croissant curvo normal, café o zumo">
+        <img src="https://cdn.abacus.ai/images/fb1d24d9-707f-4a2e-994a-4fee2465101d.png" alt="Desayuno con croissant curvo normal, café TRILLADO y zumo, con combo de café a 2,50€ o zumo a 3,50€" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Croissant con bebida</span>
+        <span class="desc">Con café o con zumo</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-huevo"></use></svg>Huevo</span></span>
+      </div>
+      <div class="precio doble"><span>2,50€<small>café</small></span><span>3,50€<small>zumo</small></span></div>
+    </div>
+
+    <div class="item">
+      <button class="thumb" data-full="https://cdn.abacus.ai/images/b1159b01-213f-41bc-825b-6f954ca109be.png" data-alt="Cartel del parfait de yogur con toppings a elegir">
+        <img src="https://cdn.abacus.ai/images/b1159b01-213f-41bc-825b-6f954ca109be.png" alt="Parfait de yogur con granola, copos de avena, nata y relleno a elegir" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Parfait de yogur</span>
+        <span class="desc">Yogur cremoso, granola, avena, nata y crocante de cacahuete. Elige frambuesa, chocolate, Nutella o pistacho.</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-frutos"></use></svg>Frutos de cáscara</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-cacahuete"></use></svg>Cacahuete</span></span>
+      </div>
+      <div class="precio">5,50€</div>
+    </div>
+
+    <p class="aviso">Las tostadas individuales y las tostadas especiales tienen también su propio apartado.</p>
+
+    <p class="expositor">
+      <b>Más bollería en el expositor</b>
+      La selección cambia cada día, así que no la ponemos en la carta: pregúntanos qué hay hoy.
+    </p>
+  </section>
+
+  <!-- ============ TOSTADAS ============ -->
+  <section id="tostadas">
+    <h2>Tostadas</h2>
+    <p class="nota-seccion">Pan normal o integral, a elegir</p>
+    <div class="filete">❦</div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con aceite</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">1,10€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con aceite y tomate</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">1,50€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con mantequilla</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">1,00€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con mantequilla y mermelada</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">1,20€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con jamón York</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">2,70€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con jamón York y queso</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">2,80€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con jamón serrano</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">2,70€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con atún</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span></span>
+      </div>
+      <div class="precio">2,80€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con atún y tomate</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span></span>
+      </div>
+      <div class="precio">3,00€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Tostada con tomate, jamón serrano y queso</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">2,90€</div>
+    </div>
+  </section>
+
+  <!-- ============ TOSTADAS ESPECIALES ============ -->
+  <section id="tostadas-especiales">
+    <h2>Tostadas especiales</h2>
+    <div class="filete">❦</div>
+
+    <div class="item">
+      <button class="thumb cartel" data-full="img/tostada-la-brunch.png" data-alt="Cartel de La Brunch">
+        <img src="img/tostada-la-brunch.png" alt="Tostada La Brunch con aguacate y huevo poché" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">La Brunch</span>
+        <span class="desc">Queso crema camembert, aguacate y huevo poché, con semillas de chía</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-huevo"></use></svg>Huevo</span></span>
+      </div>
+      <div class="precio">4,90€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb cartel" data-full="img/tostada-la-atunada.png" data-alt="Cartel de La Atunada">
+        <img src="img/tostada-la-atunada.png" alt="Tostada La Atunada con atún y aguacate" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">La Atunada</span>
+        <span class="desc">Atún, queso crema camembert y aguacate, con semillas de chía</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">4,90€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb cartel" data-full="img/tostada-la-mallorquina.png" data-alt="Cartel de La Mallorquina">
+        <img src="img/tostada-la-mallorquina.png" alt="Tostada La Mallorquina con sobrasada y queso de cabra" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">La Mallorquina</span>
+        <span class="desc">Sobrasada, 4 rodajas de queso de cabra y miel</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">3,80€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb cartel" data-full="img/tostada-la-desmechada.png" data-alt="Cartel de La Desmechada">
+        <img src="img/tostada-la-desmechada.png" alt="Tostada La Desmechada con cerdo y arándano" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">La Desmechada</span>
+        <span class="desc">Cerdo desmechado, queso curado y mermelada de arándano</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">4,50€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb cartel" data-full="img/tostada-pollo-al-pesto.png" data-alt="Cartel de Pollo al pesto">
+        <img src="img/tostada-pollo-al-pesto.png" alt="Tostada de pollo al pesto" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Pollo al pesto</span>
+        <span class="desc">Pesto, pollo y queso curado</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-frutos"></use></svg>Frutos de cáscara</span></span>
+      </div>
+      <div class="precio">4,50€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb cartel" data-full="img/tostada-la-del-bosque.png" data-alt="Cartel de La del Bosque">
+        <img src="img/tostada-la-del-bosque.png" alt="Tostada La del Bosque con queso crema y arándano" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">La del Bosque</span>
+        <span class="desc">Queso crema y mermelada de arándano o frambuesa, a elegir</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">3,50€</div>
+    </div>
+  </section>
+
+  <!-- ============ BOCADILLOS ============ -->
+  <section id="bocadillos">
+    <h2>Bocadillos</h2>
+    <div class="filete">❦</div>
+
+    <div class="item">
+      <button class="thumb bocadillo" data-full="img/bocadillo-cerdo-desmechado.webp" data-alt="Cartel de Bocadillo de cerdo desmechado">
+        <img src="img/bocadillo-cerdo-desmechado.webp" alt="Bocadillo de cerdo desmechado con queso y salsa de mango habanero" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Bocadillo de cerdo desmechado</span>
+        <span class="desc">Con queso y salsa de mango habanero</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">4,90€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb bocadillo" data-full="img/bocadillo-pollo-al-pesto.webp" data-alt="Cartel de Bocadillo de pollo al pesto">
+        <img src="img/bocadillo-pollo-al-pesto.webp" alt="Bocadillo de pollo al pesto con queso" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Bocadillo de pollo al pesto</span>
+        <span class="desc">Pesto, pollo y queso</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">3,80€</div>
+    </div>
+
+    <div class="item">
+      <button class="thumb bocadillo" data-full="img/bocadillo-jamon-serrano.webp" data-alt="Cartel de Bocadillo de jamón serrano">
+        <img src="img/bocadillo-jamon-serrano.webp" alt="Bocadillo de jamón serrano con tomate y queso" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Bocadillo de jamón serrano</span>
+        <span class="desc">Con tomate y queso</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
+      </div>
+      <div class="precio">3,60€</div>
+    </div>
+  </section>
+
+  <!-- ============ BOLLERÍA Y OTROS ============ -->
+  <section id="bolleria">
+    <h2>Bollería y otros</h2>
+    <div class="filete">❦</div>
+
+    <h3 class="sub">Croissants</h3>
+
+    <p class="expositor">Rellenos disponibles: mantequilla, jamón York, jamón York y queso, jamón serrano, atún, Nutella y nata, mermelada, dulce de leche y crema de pistacho</p>
+
+    <h3 class="sub">Empanadillas</h3>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Empanadilla triangular</span>
+        <span class="desc">Pollo y champiñones</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">2,80€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Empanadilla ranchera</span>
+        <span class="desc">Salchicha, bacon y maíz</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
+      </div>
+      <div class="precio">2,80€</div>
+    </div>
+
+    <h3 class="sub">Pandebonos</h3>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Pandebono normal</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-huevo"></use></svg>Huevo</span></span>
+      </div>
+      <div class="precio">1,20€</div>
+    </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Pandebono relleno</span>
+        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-huevo"></use></svg>Huevo</span></span>
+      </div>
+      <div class="precio">1,80€</div>
+    </div>
+
+    <p class="nota-seccion">Pregúntanos el relleno del día</p>
+
+    <h3 class="sub">Crumble cookies</h3>
+
+    <div class="item">
+      <button class="thumb cookies" data-full="img/crumble-cookies.webp" data-alt="Cartel de Crumble cookies">
+        <img src="img/crumble-cookies.webp" alt="Plato con cuatro crumble cookies de distintos sabores" loading="lazy">
+      </button>
+      <div class="texto">
+        <span class="nombre">Crumble cookies</span>
+        <span class="desc">Consultar sabores, cambian cada día</span>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ CAFÉS ============ -->
   <section id="cafes">
@@ -720,7 +1131,7 @@
       </button>
       <div class="texto">
         <span class="nombre">Iced Mocha Latte</span>
-        <span class="desc">Café, leche y hielo</span>
+        <span class="desc">Café, leche, sirope de chocolate y hielo</span>
         <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
       </div>
       <div class="precio">3,80€</div>
@@ -732,7 +1143,7 @@
       </button>
       <div class="texto">
         <span class="nombre">Iced Caramel Latte</span>
-        <span class="desc">Café, leche y hielo</span>
+        <span class="desc">Café, leche, caramelo y hielo</span>
         <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
       </div>
       <div class="precio">3,80€</div>
@@ -744,7 +1155,7 @@
       </button>
       <div class="texto">
         <span class="nombre">Iced Nutella Latte</span>
-        <span class="desc">Café, leche y hielo</span>
+        <span class="desc">Café, leche, Nutella y hielo</span>
         <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-frutos"></use></svg>Frutos de cáscara</span></span>
       </div>
       <div class="precio">4,20€</div>
@@ -973,6 +1384,13 @@
       </div>
       <div class="precio">1,80€</div>
     </div>
+
+    <div class="item texto-solo">
+      <div class="texto">
+        <span class="nombre">Zumo de naranja natural</span>
+      </div>
+      <div class="precio">2,50€</div>
+    </div>
   </section>
 
   <!-- ============ INFUSIONES ============ -->
@@ -1013,256 +1431,36 @@
     </div>
   </section>
 
-  <!-- ============ DESAYUNOS ============ -->
-  <section id="desayunos">
-    <h2>Desayunos</h2>
+  <!-- ============ PINTA TU TARTA ============ -->
+  <section id="talleres">
+    <h2>Pinta tu tarta</h2>
     <div class="filete">❦</div>
 
-    <h3 class="sub">Combos de desayuno</h3>
-
-    <div class="item">
-      <button class="thumb" data-full="https://cdn.abacus.ai/images/460d60a4-fc33-4950-96ea-ee0ccd81fd39.png" data-alt="Cartel detallado de combos de desayuno con tostadas y bebida">
-        <img src="https://cdn.abacus.ai/images/460d60a4-fc33-4950-96ea-ee0ccd81fd39.png" alt="Cartel de combos de tostada de aceite o mantequilla, tostada con mermelada y tostada especial, con café o zumo" loading="lazy">
-      </button>
-      <div class="texto">
-        <span class="nombre">Tostada de aceite o mantequilla</span>
-        <span class="desc">Con café 2,50€ · con zumo 3,50€</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio doble"><span>2,50€<small>café</small></span><span>3,50€<small>zumo</small></span></div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada de mantequilla y mermelada</span>
-        <span class="desc">Con café 3,00€ · con zumo 4,00€</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio doble"><span>3,00€<small>café</small></span><span>4,00€<small>zumo</small></span></div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada especial</span>
-        <span class="desc">Elige hasta 3 ingredientes · con café 4,00€ · con zumo 5,00€</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg-nota">según ingredientes</span></span>
-      </div>
-      <div class="precio doble"><span>4,00€<small>café</small></span><span>5,00€<small>zumo</small></span></div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada de tomate con café</span>
-        <span class="desc">Combo de desayuno</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
-      </div>
-      <div class="precio">3,00€</div>
-    </div>
-
-    <div class="item">
-      <button class="thumb" data-full="https://cdn.abacus.ai/images/fb1d24d9-707f-4a2e-994a-4fee2465101d.png" data-alt="Cartel de desayuno con croissant curvo normal, café o zumo">
-        <img src="https://cdn.abacus.ai/images/fb1d24d9-707f-4a2e-994a-4fee2465101d.png" alt="Desayuno con croissant curvo normal, café TRILLADO y zumo, con combo de café a 2,50€ o zumo a 3,50€" loading="lazy">
-      </button>
-      <div class="texto">
-        <span class="nombre">Croissant con bebida</span>
-        <span class="desc">Con café 2,50€ · con zumo 3,50€</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-huevo"></use></svg>Huevo</span></span>
-      </div>
-      <div class="precio doble"><span>2,50€<small>café</small></span><span>3,50€<small>zumo</small></span></div>
-    </div>
-
-    <div class="item">
-      <button class="thumb" data-full="https://cdn.abacus.ai/images/b1159b01-213f-41bc-825b-6f954ca109be.png" data-alt="Cartel del parfait de yogur con toppings a elegir">
-        <img src="https://cdn.abacus.ai/images/b1159b01-213f-41bc-825b-6f954ca109be.png" alt="Parfait de yogur con granola, copos de avena, nata y relleno a elegir" loading="lazy">
-      </button>
-      <div class="texto">
-        <span class="nombre">Parfait de yogur</span>
-        <span class="desc">Yogur cremoso, granola, avena, nata y crocante de cacahuete. Elige frambuesa, chocolate, Nutella o pistacho.</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-frutos"></use></svg>Frutos de cáscara</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-cacahuete"></use></svg>Cacahuete</span></span>
-      </div>
-      <div class="precio">5,50€</div>
-    </div>
-
-    <p class="aviso">Las tostadas individuales y las tostadas especiales tienen también su propio apartado.</p>
-
-    <p class="expositor">
-      <b>Más bollería en el expositor</b>
-      La selección cambia cada día, así que no la ponemos en la carta: pregúntanos qué hay hoy.
-    </p>
+    <button class="thumb grande" data-full="img/pinta-tu-tarta.webp" data-alt="Cartel del taller Pinta tu tarta">
+      <img src="img/pinta-tu-tarta.webp" width="1024" height="1280" alt="Taller Pinta tu tarta: una mano decora con espátula una tarta de flores sobre un caballete" loading="lazy">
+    </button>
+    <p class="expositor">Taller de decoración de tartas. Aprende a decorar tartas con fondant en un ambiente divertido y creativo. Sin experiencia necesaria · Materiales incluidos. Pregúntanos fechas y grupos disponibles.</p>
   </section>
 
-  <!-- ============ TOSTADAS ============ -->
-  <section id="tostadas">
-    <h2>Tostadas</h2>
+  <!-- ============ TARTAS Y COOKIES POR ENCARGO ============ -->
+  <section id="encargos">
+    <h2>Tartas y cookies por encargo</h2>
     <div class="filete">❦</div>
 
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con aceite</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
-      </div>
-      <div class="precio">1,10€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con aceite y tomate</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
-      </div>
-      <div class="precio">1,50€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con mantequilla</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">1,00€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con mantequilla y mermelada</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">1,20€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con jamón york</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
-      </div>
-      <div class="precio">2,70€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con jamón york y queso</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">2,80€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con queso crema</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">2,20€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con jamón serrano</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span></span>
-      </div>
-      <div class="precio">2,70€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con atún</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span></span>
-      </div>
-      <div class="precio">2,80€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con atún y tomate</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span></span>
-      </div>
-      <div class="precio">2,90€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con atún y queso crema</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-pescado"></use></svg>Pescado</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">2,90€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con tomate y queso crema</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">2,80€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada con tomate, jamón serrano y queso</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">2,90€</div>
-    </div>
-  </section>
-
-  <!-- ============ TOSTADAS ESPECIALES ============ -->
-  <section id="tostadas-especiales">
-    <h2>Tostadas especiales</h2>
-    <div class="filete">❦</div>
-
-    <div class="item">
-      <button class="thumb" data-full="https://cdn.abacus.ai/images/3ec2e016-3c38-437d-b45d-e1dc4f657d0a.png" data-alt="Cartel de tostadas especiales: pollo con pesto y queso curado, y sobrasada con queso de cabra y miel">
-        <img src="https://cdn.abacus.ai/images/3ec2e016-3c38-437d-b45d-e1dc4f657d0a.png" alt="Cartel TRILLADO de tostadas especiales de pollo, pesto y queso curado y de sobrasada, queso de cabra y miel, ambas a 3,80 euros" loading="lazy">
-      </button>
-      <div class="texto">
-        <span class="nombre">Tostada de pollo, pesto y queso curado</span>
-        <span class="desc">Pesto en la base, pollo en hebras y queso curado por encima</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">3,80€</div>
-    </div>
-
-    <div class="item texto-solo">
-      <div class="texto">
-        <span class="nombre">Tostada de sobrasada, queso de cabra y miel</span>
-        <span class="desc">Sobrasada, queso de cabra y un hilo de miel</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">3,80€</div>
-    </div>
-  </section>
-
-  <!-- ============ BOCADILLOS ============ -->
-  <section id="bocadillos">
-    <h2>Bocadillos</h2>
-    <div class="filete">❦</div>
-
-    <div class="item">
-      <button class="thumb" data-full="https://cdn.abacus.ai/images/718c4035-049b-41a1-b3c5-f0bf955fa21a.png" data-alt="Cartel del bocadillo de pollo">
-        <img src="https://cdn.abacus.ai/images/718c4035-049b-41a1-b3c5-f0bf955fa21a.png" alt="Bocadillo de pollo con pesto y queso" loading="lazy">
-      </button>
-      <div class="texto">
-        <span class="nombre">Bocadillo de pollo</span>
-        <span class="desc">Pesto, pollo en hebras y queso</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">4,00€</div>
-    </div>
-
-    <div class="item">
-      <button class="thumb" data-full="https://cdn.abacus.ai/images/f681f576-18c4-4be1-b692-374ba37f150a.png" data-alt="Cartel del bocadillo serrano">
-        <img src="https://cdn.abacus.ai/images/f681f576-18c4-4be1-b692-374ba37f150a.png" alt="Bocadillo serrano con jamón y queso" loading="lazy">
-      </button>
-      <div class="texto">
-        <span class="nombre">Bocadillo serrano</span>
-        <span class="desc">Jamón serrano y queso</span>
-        <span class="alergenos"><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-gluten"></use></svg>Gluten</span><span class="alg"><svg class="ic" aria-hidden="true"><use href="#a-leche"></use></svg>Leche</span></span>
-      </div>
-      <div class="precio">3,70€</div>
-    </div>
+    <button class="thumb grande" data-full="img/tartas-y-cookies-encargo.webp" data-alt="Cartel de tartas y cookies personalizadas">
+      <img src="img/tartas-y-cookies-encargo.webp" width="1024" height="1280" alt="Tartas de cumpleaños y galletas personalizadas por encargo" loading="lazy">
+    </button>
+    <p class="expositor">Creamos tartas personalizadas y crumble cookies para tus celebraciones. Dinos lo que imaginas y lo hacemos realidad. Pregúntanos disponibilidad y precios.</p>
   </section>
 
   <p class="aviso" id="fin-carta">Toca cualquier imagen para ver el cartel completo</p>
 
   <p class="nota">Buen café, mejores días ♡</p>
 
-  <footer>Trillado · Café de especialidad</footer>
+  <footer>
+    <div>Trillado · Café de especialidad</div>
+    <a class="enlace-tent" href="table_tent.html">Table tent descargable</a>
+  </footer>
 
 </div>
 
@@ -1300,21 +1498,54 @@
 
   var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var ordenSecciones = ['cafes','especiales','frios','bote','infusiones','desayunos','tostadas','tostadas-especiales','bocadillos'];
-  var puntoFinal = document.getElementById('fin-carta');
-  ordenSecciones.forEach(function (id) {
-    var seccion = document.getElementById(id);
-    if (seccion && puntoFinal && !seccion.contains(puntoFinal)) puntoFinal.parentNode.insertBefore(seccion, puntoFinal);
-  });
+  var nav = document.querySelector('nav');
+  var pestanas = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var secciones = pestanas.map(function (t) { return document.getElementById(t.getAttribute('data-target')); });
+  var activa = 0;
+  var fijada = false; // tras un clic manda la pestaña pulsada hasta que el usuario vuelva a desplazarse
 
-  document.querySelectorAll('.tab').forEach(function (tab) {
+  function activar(i) {
+    if (i === activa) return;
+    activa = i;
+    pestanas.forEach(function (t, n) {
+      t.classList.toggle('activo', n === i);
+      if (n === i) t.setAttribute('aria-current', 'true');
+      else t.removeAttribute('aria-current');
+    });
+    var t = pestanas[i];
+    nav.scrollTo({ left: t.offsetLeft - nav.offsetLeft - (nav.clientWidth - t.offsetWidth) / 2, behavior: suave ? 'smooth' : 'auto' });
+  }
+
+  pestanas.forEach(function (tab, i) {
     tab.addEventListener('click', function () {
-      var destino = document.getElementById(tab.getAttribute('data-target'));
-      if (destino) destino.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
-      document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('activo'); });
-      tab.classList.add('activo');
+      fijada = true;
+      activar(i);
+      if (secciones[i]) secciones[i].scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
     });
   });
+
+  ['wheel', 'touchmove', 'mousedown', 'keydown'].forEach(function (evento) {
+    window.addEventListener(evento, function () { fijada = false; }, { passive: true });
+  });
+
+  // La línea de lectura está bajo las pestañas y baja al acercarse al final de la página,
+  // para que las últimas secciones, que son cortas, también lleguen a activarse.
+  function sincronizar() {
+    if (fijada) return;
+    var alto = window.innerHeight;
+    var restante = document.documentElement.scrollHeight - alto - window.scrollY;
+    var linea = Math.max(60, alto - Math.max(0, restante));
+    var actual = 0;
+    secciones.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= linea) actual = i; });
+    activar(actual);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var umbrales = [];
+    for (var u = 0; u <= 50; u++) umbrales.push(u / 50);
+    var observador = new IntersectionObserver(sincronizar, { threshold: umbrales });
+    secciones.concat(document.querySelector('footer')).forEach(function (s) { if (s) observador.observe(s); });
+  }
 </script>
 
 </body>
